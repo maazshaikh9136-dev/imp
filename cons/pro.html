@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>BuildPro | Admin Forms</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="/global.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div style="display:flex;gap:14px;align-items:center">
+            <span class="menu" onclick="toggleSidebar()">☰</span>
+            <strong>BuildPro Admin</strong>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar" id="sidebar">
+            <a href="/cons/home.html">Home</a>
+            <a onclick="showForm('project')">Add Project</a>
+            <a onclick="showForm('client')">Add Client</a>
+            <a onclick="showForm('work')">Add Ongoing Work</a>
+        </nav>
+
+        <main>
+
+
+
+            <!-- PROJECT FORM -->
+            <div id="project" class="form-box hidden">
+                <h2>Add Project</h2>
+                <input placeholder="Project Name">
+                <input placeholder="Client Name">
+                <select>
+                    <option>Residential</option>
+                    <option>Commercial</option>
+                    <option>Industrial</option>
+                </select>
+                <select>
+                    <option>Ongoing</option>
+                    <option>Completed</option>
+                </select>
+                <input type="date">
+                <input type="date">
+                <button>Add Project</button>
+            </div>
+
+            <!-- CLIENT FORM -->
+            <div id="client" class="form-box hidden">
+                <h2>Add Client</h2>
+                <input placeholder="Client Name">
+                <input placeholder="Email">
+                <input placeholder="Phone">
+                <textarea placeholder="Address"></textarea>
+                <button>Add Client</button>
+            </div>
+
+            <!-- ONGOING WORK FORM -->
+            <div id="work" class="form-box hidden">
+                <h2>Add Ongoing Work</h2>
+                <input placeholder="Project Name">
+                <textarea placeholder="Work Description"></textarea>
+                <input placeholder="Assigned Engineer">
+                <input type="number" placeholder="Progress %">
+                <select>
+                    <option>Ongoing</option>
+                    <option>Completed</option>
+                </select>
+                <button>Add Work</button>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('closed');
+        }
+
+        function showForm(id) {
+            document.querySelectorAll('.form-box')
+                .forEach(f => f.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        // ✅ OPEN PROJECT FORM BY DEFAULT
+        window.onload = function () {
+            showForm('project');
+        };
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BuildPro Construction | Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="/global.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif
+        }
+
+        body {
+            background: #f4f6f8;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            height: 64px;
+            background: #1f2937;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 16px;
+        }
+
+        header .menu {
+            font-size: 22px;
+            cursor: pointer
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 600
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 64px;
+            left: -260px;
+            width: 260px;
+            height: calc(100vh - 64px);
+            background: #111827;
+            color: #fff;
+            padding: 20px;
+            transition: .3s ease;
+            z-index: 10;
+        }
+
+        .sidebar.active {
+            left: 0
+        }
+
+        .sidebar a {
+            display: block;
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 12px 10px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            transition: .2s;
+        }
+
+        .sidebar a:hover {
+            background: #1f2937
+        }
+
+        /* MAIN */
+        .main {
+            padding: 32px;
+            transition: .3s;
+        }
+
+        .main.shift {
+            margin-left: 260px
+        }
+
+        /* HERO */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            border-radius: 18px;
+            padding: 60px 40px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+        }
+
+        .hero h2,
+        .hero p {
+            position: relative;
+            z-index: 1
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 10px
+        }
+
+        .hero p {
+            max-width: 600px
+        }
+
+        /* SERVICES GRID */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(396px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px)
+        }
+
+        a:link {
+            color: rgb(0, 0, 0);
+            background-color: transparent;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: rgb(0, 0, 0);
+            background-color: transparent;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: rgb(0, 166, 255);
+            background-color: transparent;
+            text-decoration: underline;
+        }
+
+        a:active {
+            color: rgb(0, 51, 255);
+            background-color: transparent;
+            text-decoration: underline;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            font-size: 18px
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #6b7280
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        @media(max-width:768px) {
+            .main.shift {
+                margin-left: 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="menu" onclick="toggleSidebar()">☰</div>
+        <h1>BuildPro Construction</h1>
+    </header>
+
+    <div class="sidebar" id="sidebar">
+        <a href="/cons/home.html">Home</a>
+        <a href="/">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="main" id="main">
+
+        <section class="hero">
+            <h2>Our Construction Services</h2>
+            <p>We provide complete construction solutions with quality, safety, and on-time delivery.</p>
+        </section>
+
+        <section class="services">
+            <a href="service-detail.html" class="service-link">
+                <div class="service-card">
+                    <h3>Routine Maintenance</h3>
+                    <p>Scheduled services to keep buildings in good condition.</p>
+                </div>
+            </a>
+            <a href="service-detail.html" class="service-link">
+                <div class="service-card">
+                    <h3>Electrical & Plumbing Maintenance</h3>
+                    <p>Quick resolution of common electrical and plumbing issues</p>
+                </div>
+            </a>
+
+            <a href="service-detail.html" class="service-link">
+                <div class="service-card">
+                    <h3>Structural Inspections</h3>
+                    <p>Regular checks to ensure safety and structural stability.</p>
+                </div>
+            </a>
+
+            <a href="service-detail.html" class="service-link">
+                <div class="service-card">
+                    <h3>Preventive Maintenance</h3>
+                    <p>Identifying issues
+                        early to avoid major repairs later</p>
+                </div>
+            </a>
+
+            <a href="service-detail.html" class="service-link">
+                <div class="service-card">
+                    <h3>Emergency Support</h3>
+                    <p>Fast response for urgent repair needs</p>
+                </div>
+            </a>
+
+            <a href="service-detail.html" class="service-link">
+                <div class="service-card">
+                    <h3>Long-Term Care Plans</h3>
+                    <p>Customized maintenance plans for long-lasting property value.</p>
+                </div>
+            </a>
+
+        </section>
+
+        <footer>
+            © 2026 BuildPro Construction. All rights reserved.
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('main').classList.toggle('shift');
+        }
+        function showForm(id) {
+            document.querySelectorAll('.form-box')
+                .forEach(f => f.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+    </script>
+
+</body>
+
+</html>

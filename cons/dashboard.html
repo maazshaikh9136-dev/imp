@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BuildPro | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="/global.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+        function openAddModal() { document.getElementById('addModal').style.display = 'flex' }
+        function closeAddModal() { document.getElementById('addModal').style.display = 'none' }
+
+        function addProject() {
+            const p = document.getElementById('pName').value;
+            const c = document.getElementById('cName').value;
+            const s = document.getElementById('pStatus').value;
+            if (!p || !c) return alert('Fill all fields');
+
+            const table = document.getElementById('projectTable');
+            const row = table.insertRow();
+            row.innerHTML = `<td>${p}</td><td>${c}</td><td><span class="badge ${s}">${s.charAt(0).toUpperCase() + s.slice(1)}</span></td>`;
+
+            document.getElementById('totalProjects').innerText = table.rows.length - 1;
+            document.getElementById('totalClients').innerText = new Set([...table.rows].slice(1).map(r => r.cells[1].innerText)).size;
+            document.getElementById('ongoingWork').innerText = [...table.rows].filter(r => r.cells && r.cells[2]?.innerText === 'Ongoing').length;
+
+            closeAddModal();
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <header>
+        <div style="display:flex;align-items:center;gap:14px">
+            <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+            <div class="logo">BuildPro</div>
+        </div>
+        <div class="role" id="roleText">User</div>
+    </header>
+
+    <div class="container">
+
+        <nav class="sidebar" id="sidebar">
+            <a href="/cons/home.html">Home</a>
+            <a href="/pro.html">Projects</a>
+            <a href="#">Clients</a>
+            <a href="#">Reports</a>
+            <a href="#">Settings</a>
+        </nav>
+
+        <main>
+
+            <section class="hero">
+                <h1>Construction Project Overview Dashboard</h1>
+            </section>
+
+            <section class="cards">
+                <div class="card">
+                    <h4>Total Projects</h4><strong id="totalProjects">3</strong>
+                </div>
+                <div class="card">
+                    <h4>Clients</h4><strong id="totalClients">3</strong>
+                </div>
+                <div class="card">
+                    <h4>Ongoing Work</h4><strong id="ongoingWork">2</strong>
+                </div>
+
+            </section>
+
+            <section class="charts">
+                <div class="box">
+                    <h4>Project Growth</h4>
+                    <canvas id="lineChart"></canvas>
+                </div>
+                <div class="box">
+                    <h4>Project Status</h4>
+                    <canvas id="donutChart"></canvas>
+                </div>
+            </section>
+
+            <section class="box">
+                <h4>Recent Projects</h4>
+                <table id="projectTable">
+                    <tr>
+                        <th>Project</th>
+                        <th>Client</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>Sky Tower</td>
+                        <td>Rahul Mehta</td>
+                        <td><span class="badge ongoing">Ongoing</span></td>
+                    </tr>
+                    <tr>
+                        <td>Green Villa</td>
+                        <td>Anita Sharma</td>
+                        <td><span class="badge completed">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>City Mall</td>
+                        <td>Vikram Patel</td>
+                        <td><span class="badge ongoing">Ongoing</span></td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- ADD MODAL -->
+            <div id="addModal"
+                style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center">
+                <div style="background:#fff;padding:24px;border-radius:16px;width:320px">
+                    <h4>Add New Project</h4>
+                    <input id="pName" placeholder="Project Name" style="width:100%;padding:10px;margin:8px 0">
+                    <input id="cName" placeholder="Client Name" style="width:100%;padding:10px;margin:8px 0">
+                    <select id="pStatus" style="width:100%;padding:10px;margin:8px 0">
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <button onclick="addProject()"
+                        style="width:100%;padding:10px;background:#1f2937;color:#fff;border:none;border-radius:8px">Add</button>
+                    <button onclick="closeAddModal()"
+                        style="width:100%;margin-top:8px;padding:8px;border:none;background:#e5e7eb;border-radius:8px">Cancel</button>
+                </div>
+            </div>
+
+
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('closed');
+        }
+
+        const role = 'User';
+        document.getElementById('roleText').innerText = role;
+
+        new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{ label: 'Projects', data: [10, 20, 35, 45, 60, 80], borderColor: '#1f2937', backgroundColor: 'transparent' }]
+            }
+        });
+
+        new Chart(document.getElementById('donutChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Ongoing'],
+                datasets: [{ data: [70, 30], backgroundColor: ['#16a34a', '#f97316'] }]
+            }
+        });
+    </script>
+
+    <!-- FLOATING ACTION BUTTON -->
+    <div class="fab" onclick="goToPage()">+</div>
+
+    <script>
+        function goToPage() {
+            // optional logic here
+            window.location.href = "/pro.html";
+        }
+    </script>
+
+</body>
+
+</html>

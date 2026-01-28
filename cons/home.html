@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BuildPro Construction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="/global.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div style="display:flex;align-items:center;gap:12px">
+            <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+            <div class="logo">BuildPro Construction</div>
+        </div>
+        <div class="profile">
+            <span>Profile</span>
+            <img src="/pro.jpg" alt="User">
+        </div>
+    </header>
+
+    <div class="container">
+
+        <nav class="sidebar" id="sidebar">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/company.html">company</a>
+            <a href="/services.html">services</a>
+            <a href="#">Reviews</a>
+            <a href="#">Settings</a>
+        </nav>
+
+        <main>
+
+            <!-- HERO SLIDER -->
+            <section class="hero">
+                <div class="slides">
+                    <div class="slide slide1"></div>
+                    <div class="slide slide2"></div>
+                    <div class="slide slide3"></div>
+                </div>
+                <div class="hero-text">
+                    <h1>Building Strong Foundations for a Better Tomorrow</h1>
+                </div>
+            </section>
+
+            <!-- REVIEWS -->
+            <section>
+                <h2 class="section-title">Client Reviews</h2>
+                <div class="reviews">
+                    <div class="review-card"><strong>Rahul Mehta</strong>
+                        <div class="stars">★★★★★</div>
+                        <p>Excellent construction quality.</p>
+                    </div>
+                    <div class="review-card"><strong>Anita Sharma</strong>
+                        <div class="stars">★★★★☆</div>
+                        <p>Professional and reliable team.</p>
+                    </div>
+                    <div class="review-card"><strong>Vikram Patel</strong>
+                        <div class="stars">★★★★★</div>
+                        <p>Highly recommended company.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OWNER -->
+            <section class="owner">
+                <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=600&q=60">
+                <div>
+                    <h2>Mr. Arjun Verma</h2>
+                    <p><strong>Founder & CEO</strong></p>
+                    <p>20+ years of experience delivering high-quality construction projects.</p>
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT + MAP -->
+            <section class="about-map">
+                <div>
+                    <h2 class="section-title">About Us</h2>
+                    <p>BuildPro Construction is a trusted name in residential and commercial construction, known for
+                        quality, safety, and timely delivery.</p>
+                </div>
+                <iframe src="https://www.google.com/maps?q=Mumbai&output=embed"></iframe>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('closed');
+        }
+    </script>
+
+
+    <!-- FLOATING ACTION BUTTON -->
+    <div class="fab" onclick="goToPage()">&#10022</div>
+
+    <script>
+        function goToPage() {
+            // optional logic here
+            window.location.href = "/pro.html";
+        }
+    </script>
+</body>
+
+</html>
